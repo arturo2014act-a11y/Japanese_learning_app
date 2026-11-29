@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'food_vocabulary_screen.dart';
 
 // Modelo para cada categoria de vocabulario
 class CategoriaVocabulario {
@@ -112,6 +113,14 @@ class VocabularyLessonScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                         onTap: () {
                           // Accion de la leccion para mas adelante
+                          if (categoria.titulo == 'Comida') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const FoodVocabularyScreen(),
+                              ),
+                            );
+                          }
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 14.0, horizontal: 10.0),
