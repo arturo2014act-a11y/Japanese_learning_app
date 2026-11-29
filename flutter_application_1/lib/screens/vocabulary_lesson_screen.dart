@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'animals_vocabulary_screen.dart';
 import 'food_vocabulary_screen.dart';
+import 'numbers_vocabulary_screen.dart';
 
 // Modelo para cada categoria de vocabulario
 class CategoriaVocabulario {
@@ -118,6 +120,20 @@ class VocabularyLessonScreen extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (context) => const FoodVocabularyScreen(),
+                              ),
+                            );
+                          } else if (categoria.titulo == 'Números') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const NumbersVocabularyScreen(),
+                              ),
+                            );
+                          } else if (categoria.titulo == 'Animales') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const AnimalsVocabularyScreen(),
                               ),
                             );
                           }
