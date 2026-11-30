@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'farewells_phrases_screen.dart';
+import 'greetings_phrases_screen.dart';
+import 'introduction_phrases_lesson_screen.dart';
+import 'time_phrases_lesson_screen.dart';
+import 'description_phrases_lesson_screen.dart';
+import 'question_phrases_lesson_screen.dart';
 
 // Modelo para cada tema de frases basicas
 class TemaFrases {
@@ -124,6 +130,49 @@ class BasicPhrasesLessonScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                         onTap: () {
                           // Accion de la leccion para mas adelante
+                          if (tema.titulo == 'Saludos') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const GreetingsPhrasesScreen(),
+                              ),
+                            );
+                          } else if (tema.titulo == 'Despedidas') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const FarewellsPhrasesScreen(),
+                              ),
+                            );
+                          } else if (tema.titulo == 'Presentación') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const IntroductionPhrasesScreen(),
+                              ),
+                            );
+                          } else if (tema.titulo == 'Hora') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const TimePhrasesScreen(),
+                              ),
+                            );
+                          } else if (tema.titulo == 'Describir') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const DescriptionPhrasesScreen(),
+                              ),
+                            );
+                          } else if (tema.titulo == 'Preguntar') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const QuestionPhrasesScreen(),
+                              ),
+                            );
+                          }
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 14.0, horizontal: 10.0),
