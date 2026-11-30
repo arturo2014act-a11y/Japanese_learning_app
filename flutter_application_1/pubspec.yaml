@@ -63,6 +63,9 @@ flutter:
     - assets/images/vocab/comida/
     - assets/images/vocab/animales/
     - assets/images/vocab/numeros/
+    - assets/images/vocab/colores/
+    - assets/images/vocab/familia/
+    - assets/images/vocab/objetos/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

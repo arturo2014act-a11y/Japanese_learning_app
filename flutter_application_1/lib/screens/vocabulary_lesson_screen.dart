@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'animals_vocabulary_screen.dart';
 import 'food_vocabulary_screen.dart';
 import 'numbers_vocabulary_screen.dart';
+import 'colors_vocabulary_screen.dart';
+import 'family_vocabulary_screen.dart';
+import 'objects_vocabulary_screen.dart';
 
 // Modelo para cada categoria de vocabulario
 class CategoriaVocabulario {
@@ -134,6 +137,35 @@ class VocabularyLessonScreen extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (context) => const AnimalsVocabularyScreen(),
+                              ),
+                            );
+                          } else if (categoria.titulo == 'Colores') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ColorsVocabularyScreen(),
+                              ),
+                            );
+                          } else if (categoria.titulo == 'Objetos') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ObjectsVocabularyScreen(),
+                              ),
+                            );
+                          } else if (categoria.titulo == 'Familia') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const FamilyVocabularyScreen(),
+                              ),
+                            );
+                          } else {
+                            // Para las categorias que no tienen leccion aun
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Lección en desarrollo'),
+                                duration: Duration(seconds: 2),
                               ),
                             );
                           }
