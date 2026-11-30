@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'hiragana_lesson_screen.dart';
-import 'katakana_lesson_screen.dart';
-import 'basic_phrases_lesson_screen.dart';
-import 'vocabulary_lesson_screen.dart';
+import '../hiragana/hiragana_lesson_screen.dart';
+import '../katakana/katakana_lesson_screen.dart';
+import '../basic_phrases/basic_phrases_lesson_screen.dart';
+import '../vocabulary/vocabulary_lesson_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});

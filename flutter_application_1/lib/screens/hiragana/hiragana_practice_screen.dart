@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import '../data/hiragana_data.dart';
+import '../../data/hiragana_data.dart';
 import 'hiragana_results_screen.dart';
 
 // Estados posibles dentro de la sesión de práctica
