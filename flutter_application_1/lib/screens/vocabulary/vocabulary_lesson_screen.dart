@@ -6,14 +6,18 @@ import 'colors_vocabulary_screen.dart';
 import 'family_vocabulary_screen.dart';
 import 'objects_vocabulary_screen.dart';
 
+// URL base del bucket en Supabase
+const String _supabaseImagesBaseUrl =
+    'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/app-assets';
+
 // Modelo para cada categoria de vocabulario
 class CategoriaVocabulario {
   final String titulo;
-  final String imagenAsset;
+  final String imagenUrl;
 
   const CategoriaVocabulario({
     required this.titulo,
-    required this.imagenAsset,
+    required this.imagenUrl,
   });
 }
 
@@ -24,27 +28,27 @@ class VocabularyLessonScreen extends StatelessWidget {
   final List<CategoriaVocabulario> categorias = const [
     CategoriaVocabulario(
       titulo: 'Comida',
-      imagenAsset: 'assets/images/comida_voca.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/comida_voca.png',
     ),
     CategoriaVocabulario(
       titulo: 'Números',
-      imagenAsset: 'assets/images/numeros_voca.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/numeros_voca.png',
     ),
     CategoriaVocabulario(
       titulo: 'Objetos',
-      imagenAsset: 'assets/images/objetos_voca.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/objetos_voca.png',
     ),
     CategoriaVocabulario(
       titulo: 'Colores',
-      imagenAsset: 'assets/images/colores_voca.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/colores_voca.png',
     ),
     CategoriaVocabulario(
       titulo: 'Animales',
-      imagenAsset: 'assets/images/animales_voca.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/animales_voca.png',
     ),
     CategoriaVocabulario(
       titulo: 'Familia',
-      imagenAsset: 'assets/images/familia_voca.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/familia_voca.png',
     ),
   ];
 
@@ -186,11 +190,27 @@ class VocabularyLessonScreen extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 8),
-                              // Imagen alusiva centrada abajo
+                              // Imagen alusiva centrada abajo desde Supabase
                               Expanded(
-                                child: Image.asset(
-                                  categoria.imagenAsset,
+                                child: Image.network(
+                                  categoria.imagenUrl,
                                   fit: BoxFit.contain,
+                                  loadingBuilder: (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return const Center(
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Color(0xFFF6C99B),
+                                      ),
+                                    );
+                                  },
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return const Icon(
+                                      Icons.broken_image_outlined,
+                                      color: Color(0xFF5D6B82),
+                                      size: 36,
+                                    );
+                                  },
                                 ),
                               ),
                             ],

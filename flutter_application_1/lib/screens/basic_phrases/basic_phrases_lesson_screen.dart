@@ -6,14 +6,18 @@ import 'time_phrases_lesson_screen.dart';
 import 'description_phrases_lesson_screen.dart';
 import 'question_phrases_lesson_screen.dart';
 
+// URL base del bucket en Supabase
+const String _supabaseImagesBaseUrl =
+    'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/app-assets';
+
 // Modelo para cada tema de frases basicas
 class TemaFrases {
   final String titulo;
-  final String imagenAsset;
+  final String imagenUrl;
 
   const TemaFrases({
     required this.titulo,
-    required this.imagenAsset,
+    required this.imagenUrl,
   });
 }
 
@@ -24,27 +28,27 @@ class BasicPhrasesLessonScreen extends StatelessWidget {
   final List<TemaFrases> temas = const [
     TemaFrases(
       titulo: 'Saludos',
-      imagenAsset: 'assets/images/saludos_bas.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/saludos_bas.png',
     ),
     TemaFrases(
       titulo: 'Despedidas',
-      imagenAsset: 'assets/images/despedida_bas.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/despedida_bas.png',
     ),
     TemaFrases(
       titulo: 'Presentación',
-      imagenAsset: 'assets/images/presentacion_bas.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/presentacion_bas.png',
     ),
     TemaFrases(
       titulo: 'Hora',
-      imagenAsset: 'assets/images/hora_bas.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/hora_bas.png',
     ),
     TemaFrases(
       titulo: 'Describir',
-      imagenAsset: 'assets/images/describir_bas.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/describir_bas.png',
     ),
     TemaFrases(
       titulo: 'Preguntar',
-      imagenAsset: 'assets/images/preguntar_bas.png',
+      imagenUrl: '$_supabaseImagesBaseUrl/preguntar_bas.png',
     ),
   ];
 
@@ -190,11 +194,27 @@ class BasicPhrasesLessonScreen extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 8),
-                              // Imagen alusiva centrada abajo
+                              // Imagen alusiva centrada abajo desde Supabase
                               Expanded(
-                                child: Image.asset(
-                                  tema.imagenAsset,
+                                child: Image.network(
+                                  tema.imagenUrl,
                                   fit: BoxFit.contain,
+                                  loadingBuilder: (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return const Center(
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Color(0xFFF6C99B),
+                                      ),
+                                    );
+                                  },
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return const Icon(
+                                      Icons.broken_image_outlined,
+                                      color: Color(0xFF5D6B82),
+                                      size: 36,
+                                    );
+                                  },
                                 ),
                               ),
                             ],
