@@ -383,36 +383,6 @@ class MenuScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-
-              //otro separador para las particulas
-               Row(
-                children: [
-                  const Text(
-                    '🌸', // vamos a dejar el emoji we porque se ve mejor y es más facil xd
-                    style: TextStyle(
-                      fontSize: 30,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Text(
-                    'Lección Recomendada',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Color(0xFF273B68),
-                      fontFamily: 'Nunito',
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  // linea gris
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Container(
-                      height: 1.5,
-                      color: const Color(0xFFDCE2EC),
-                    ),
-                  ),
-                ],
-              ),
             ],
           ),
         ),

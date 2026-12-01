@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../data/katakana_data.dart';
+import '../kana/kana_practice_screen.dart';
 
 // Modelo simple para cada caracter katakana y su lectura
 class CaracterKatakana {
@@ -108,6 +110,15 @@ class KatakanaLessonScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const KanaPracticeScreen(
+                          chars: katakanaChars,
+                          words: katakanaWords,
+                        ),
+                      ),
+                    );
                     // sin funcion por ahora
                   },
                   style: ElevatedButton.styleFrom(

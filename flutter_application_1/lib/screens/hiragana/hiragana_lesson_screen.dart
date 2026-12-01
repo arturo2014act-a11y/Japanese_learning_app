@@ -110,7 +110,6 @@ class HiraganaLessonScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
-                    // sin función por ahora
                     Navigator.push(
                       context,
                       MaterialPageRoute(
