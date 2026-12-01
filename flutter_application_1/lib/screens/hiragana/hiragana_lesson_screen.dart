@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'hiragana_practice_screen.dart';
+import '../../data/hiragana_data.dart';
+import '../kana/kana_practice_screen.dart';
 
 // Modelo simple para cada caracter hiragana y su lectura
 class CaracterHiragana {
@@ -12,7 +13,7 @@ class CaracterHiragana {
 class HiraganaLessonScreen extends StatelessWidget {
   const HiraganaLessonScreen({super.key});
 
-  // Lista con los caracteres de la cuadrícula (null representa los espacios vacíos)
+  // lista con los caracteres de la cuadricula (null representa los espacios vacios)
   final List<CaracterHiragana?> caracteres = const [
     // Fila A
     CaracterHiragana('あ', 'a'),
@@ -56,7 +57,7 @@ class HiraganaLessonScreen extends StatelessWidget {
     CaracterHiragana('む', 'mu'),
     CaracterHiragana('め', 'me'),
     CaracterHiragana('も', 'mo'),
-    // Fila Ya (con espacios vacíos)
+    // Fila Ya (con espacios vacios)
     CaracterHiragana('や', 'ya'),
     null,
     CaracterHiragana('ゆ', 'yu'),
@@ -81,14 +82,14 @@ class HiraganaLessonScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Fondo crema de la app
+      // fondo
       backgroundColor: const Color(0xFFFDF6EC),
       body: SafeArea(
         child: Column(
           children: [
             const SizedBox(height: 16),
 
-            // Título de la pantalla
+            // titulo
             const Text(
               'Hiragana',
               style: TextStyle(
@@ -101,7 +102,7 @@ class HiraganaLessonScreen extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // Botón superior "Aprende los caracteres"
+            // boton Aprende los caracteres
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SizedBox(
@@ -109,11 +110,14 @@ class HiraganaLessonScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Sin función por el momento
+                    // sin función por ahora
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const HiraganaPracticeScreen(),
+                        builder: (context) => const KanaPracticeScreen(
+                          chars: hiraganaChars,
+                          words: hiraganaWords,
+                        ),
                       ),
                     );
                   },
@@ -139,7 +143,7 @@ class HiraganaLessonScreen extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // Cuadrícula de caracteres con scroll
+            // cuadricula de caracteres con scroll
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -154,12 +158,12 @@ class HiraganaLessonScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = caracteres[index];
 
-                    // Si la celda es null, dejamos el espacio vacío
+                    // si la celda es null, dejamos el espacio vacio
                     if (item == null) {
                       return const SizedBox.shrink();
                     }
 
-                    // Cuadro individual de cada caracter
+                    // cuadro individual de cada caracter
                     return Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -179,7 +183,7 @@ class HiraganaLessonScreen extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Caracter en japonés
+                          // caracter en japones
                           Text(
                             item.caracter,
                             style: const TextStyle(
@@ -190,7 +194,7 @@ class HiraganaLessonScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          // Texto debajo del caracter
+                          // texto debajo del caracter
                           Text(
                             item.romaji,
                             style: const TextStyle(

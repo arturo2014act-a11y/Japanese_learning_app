@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'hiragana_lesson_screen.dart';
 
-class HiraganaResultsScreen extends StatelessWidget {
+class KanaResultsScreen extends StatelessWidget {
   final int totalQuestions;
   final int correctCount;
 
-  const HiraganaResultsScreen({
+  const KanaResultsScreen({
     super.key,
     required this.totalQuestions,
     required this.correctCount,
@@ -40,7 +39,7 @@ class HiraganaResultsScreen extends StatelessWidget {
             children: [
               const Spacer(),
 
-              // Título de resultado
+              // título de resultado
               Text(
                 title,
                 style: const TextStyle(
@@ -51,7 +50,7 @@ class HiraganaResultsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
 
-              // Subtítulo
+              // subtitulo
               const Text(
                 'Haz terminado tu lección',
                 style: TextStyle(
@@ -61,7 +60,7 @@ class HiraganaResultsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 40),
 
-              // Círculo con el porcentaje
+              // circulo con el porcentaje
               Container(
                 width: 160,
                 height: 160,
@@ -85,31 +84,31 @@ class HiraganaResultsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
 
-              // Tarjetas de estadísticas
+              // tarjetas de buenas y malas
               Row(
                 children: [
                   Expanded(
                     child: _buildStatCard(
-                      icon:      Icons.check_circle_outline,
+                      icon: Icons.check_circle_outline,
                       iconColor: const Color(0xFF4CAF50),
-                      count:     correctCount,
-                      label:     'Respuestas\ncorrectas',
+                      count: correctCount,
+                      label: 'Respuestas\ncorrectas',
                     ),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: _buildStatCard(
-                      icon:      Icons.cancel_outlined,
+                      icon: Icons.cancel_outlined,
                       iconColor: const Color(0xFFE53935),
-                      count:     incorrectCount,
-                      label:     'Respuestas\nIncorrectas',
+                      count: incorrectCount,
+                      label: 'Respuestas\nIncorrectas',
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 20),
 
-              // Tarjeta de consejo
+              // tarjeta de consejo
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -140,7 +139,7 @@ class HiraganaResultsScreen extends StatelessWidget {
 
               const Spacer(),
 
-              // Botón para regresar a la pantalla del silabario
+              // boton para regresar a la pantalla del silabario anterior
               MaterialButton(
                 minWidth: double.infinity,
                 height: 56,
@@ -150,16 +149,7 @@ class HiraganaResultsScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
-                onPressed: () {
-                  // Regresa al menú del silabario hiragana
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const HiraganaLessonScreen(),
-                    ),
-                    (route) => route.isFirst,
-                  );
-                },
+                onPressed: () => Navigator.pop(context),
                 child: const Text(
                   'Continuar',
                   style: TextStyle(
@@ -176,12 +166,12 @@ class HiraganaResultsScreen extends StatelessWidget {
     );
   }
 
-  // Tarjeta de estadística individual
+  // tarjeta de estadistica individual
   Widget _buildStatCard({
     required IconData icon,
-    required Color    iconColor,
-    required int      count,
-    required String   label,
+    required Color iconColor,
+    required int count,
+    required String label,
   }) {
     return Container(
       padding: const EdgeInsets.all(16),

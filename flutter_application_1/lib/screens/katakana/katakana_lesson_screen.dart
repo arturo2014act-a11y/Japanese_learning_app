@@ -11,7 +11,7 @@ class CaracterKatakana {
 class KatakanaLessonScreen extends StatelessWidget {
   const KatakanaLessonScreen({super.key});
 
-  // Lista con los caracteres de la cuadricula (null representa los espacios vacíos)
+  // lista con los caracteres de la cuadricula (null representa los espacios vacíos)
   final List<CaracterKatakana?> caracteres = const [
     // Fila A
     CaracterKatakana('ア', 'a'),
@@ -55,7 +55,7 @@ class KatakanaLessonScreen extends StatelessWidget {
     CaracterKatakana('ム', 'mu'),
     CaracterKatakana('メ', 'me'),
     CaracterKatakana('モ', 'mo'),
-    // Fila Ya (con espacios vacíos)
+    // Fila Ya (con espacios vacios)
     CaracterKatakana('ヤ', 'ya'),
     null,
     CaracterKatakana('ユ', 'yu'),
@@ -80,14 +80,14 @@ class KatakanaLessonScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Fondo crema de la app
+      // fondo
       backgroundColor: const Color(0xFFFDF6EC),
       body: SafeArea(
         child: Column(
           children: [
             const SizedBox(height: 16),
 
-            // Título de la pantalla
+            // titulo
             const Text(
               'Katakana',
               style: TextStyle(
@@ -100,7 +100,7 @@ class KatakanaLessonScreen extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // Botón superior "Aprende los caracteres"
+            // boton Aprende los caracteres
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SizedBox(
@@ -108,7 +108,7 @@ class KatakanaLessonScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Sin función por el momento
+                    // sin funcion por ahora
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF383838),
@@ -132,7 +132,7 @@ class KatakanaLessonScreen extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // Cuadrícula de caracteres con scroll
+            // cuadricula de caracteres con scroll
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -147,12 +147,12 @@ class KatakanaLessonScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = caracteres[index];
 
-                    // Si la celda es null, dejamos el espacio vacío
+                    // si la celda es null, dejamos el espacio vacio
                     if (item == null) {
                       return const SizedBox.shrink();
                     }
 
-                    // Cuadro individual de cada caracter
+                    // cuadro individual de cada caracter
                     return Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -172,7 +172,7 @@ class KatakanaLessonScreen extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Caracter en japonés (Katakana)
+                          // Caracter en japones
                           Text(
                             item.caracter,
                             style: const TextStyle(
@@ -183,7 +183,7 @@ class KatakanaLessonScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          // Texto debajo del caracter
+                          // texto debajo del caracter
                           Text(
                             item.romaji,
                             style: const TextStyle(
