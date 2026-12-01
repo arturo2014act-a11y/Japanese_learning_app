@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/tts_service.dart';
 import '../../data/hiragana_data.dart';
 import '../kana/kana_practice_screen.dart';
 
@@ -163,7 +164,9 @@ class HiraganaLessonScreen extends StatelessWidget {
                     }
 
                     // cuadro individual de cada caracter
-                    return Container(
+                    return GestureDetector(
+                      onTap: () => TtsService.instance.hablar(item.caracter),
+                      child: Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
@@ -205,6 +208,7 @@ class HiraganaLessonScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),
