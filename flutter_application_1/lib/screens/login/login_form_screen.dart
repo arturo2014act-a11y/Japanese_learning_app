@@ -198,11 +198,13 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
 
                   const SizedBox(height: 10),
 
-                  // Recordar cuenta y recuperar contraseña
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  // Recordar cuenta y recuperar contraseña (Wrap evita overflow en pantallas pequeñas)
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           Checkbox(
                             value: _recordarCuenta,
