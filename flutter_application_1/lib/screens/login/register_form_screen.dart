@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../menu/menu_screen.dart';
 
 class RegisterFormScreen extends StatefulWidget {
@@ -42,28 +42,22 @@ class _RegisterFormScreenState extends State<RegisterFormScreen> {
     setState(() => _cargando = true);
 
     try {
-      final res = await Supabase.instance.client.auth.signUp(
+      final cred = await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: correo,
         password: password,
-        data: {'name': nombre},
       );
+
+      await cred.user?.updateDisplayName(nombre);
 
       if (!mounted) return;
 
-      if (res.session != null) {
-        // Entro directo con sesion iniciada
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => const MenuScreen()),
-          (route) => false,
-        );
-      } else {
-        // Si Supabase pide confirmar correo
-        _mostrarMensaje('Cuenta creada. Revisa tu correo para confirmarla.');
-        Navigator.pop(context);
-      }
-    } on AuthException catch (e) {
-      if (mounted) _mostrarMensaje(e.message);
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const MenuScreen()),
+        (route) => false,
+      );
+    } on FirebaseAuthException catch (e) {
+      if (mounted) _mostrarMensaje(e.message ?? 'Error al crear la cuenta');
     } catch (e) {
       if (mounted) _mostrarMensaje('Ocurrió un error al crear la cuenta');
     } finally {

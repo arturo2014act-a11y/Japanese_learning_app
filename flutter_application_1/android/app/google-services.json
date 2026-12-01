@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "480035134718",
+    "project_id": "janapenese-learningapp",
+    "storage_bucket": "janapenese-learningapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:480035134718:android:0eb04dc1fc18ff36d259af",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcqHfCixDcdq4nCjw4qVV3mjEw937fNRI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

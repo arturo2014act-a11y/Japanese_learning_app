@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../menu/menu_screen.dart';
 
 class LoginFormScreen extends StatefulWidget {
@@ -35,7 +35,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
     setState(() => _cargando = true);
 
     try {
-      await Supabase.instance.client.auth.signInWithPassword(
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: correo,
         password: password,
       );
@@ -47,8 +47,8 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
         MaterialPageRoute(builder: (context) => const MenuScreen()),
         (route) => false,
       );
-    } on AuthException catch (e) {
-      if (mounted) _mostrarMensaje(e.message);
+    } on FirebaseAuthException catch (e) {
+      if (mounted) _mostrarMensaje(e.message ?? 'Error al iniciar sesión');
     } catch (e) {
       if (mounted) _mostrarMensaje('Error al iniciar sesión');
     } finally {
@@ -64,12 +64,12 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
     }
 
     try {
-      await Supabase.instance.client.auth.resetPasswordForEmail(correo);
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: correo);
       if (mounted) {
         _mostrarMensaje('Se envió un enlace de recuperación a $correo');
       }
-    } on AuthException catch (e) {
-      if (mounted) _mostrarMensaje(e.message);
+    } on FirebaseAuthException catch (e) {
+      if (mounted) _mostrarMensaje(e.message ?? 'No se pudo enviar el correo');
     } catch (e) {
       if (mounted) _mostrarMensaje('No se pudo enviar el correo de recuperación');
     }

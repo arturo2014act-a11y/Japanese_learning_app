@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'screens/login/login_screen.dart';
 import 'screens/menu/menu_screen.dart';
@@ -6,7 +8,10 @@ import 'screens/menu/menu_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Inicializar Supabase (la sesion se guarda automaticamente)
+  // Inicializar Firebase para autenticacion
+  await Firebase.initializeApp();
+
+  // Inicializar Supabase para las imagenes de la app
   await Supabase.initialize(
     url: 'https://hypvnahyovpmnkxzbhms.supabase.co',
     publishableKey: 'sb_publishable_EvOEjJYuxzaXua-eFBJM5A_yKVyIN8f',
@@ -20,8 +25,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Si ya hay una sesion activa, entra directo al menu
-    final sesionActiva = Supabase.instance.client.auth.currentSession != null;
+    // Si ya hay un usuario con sesion abierta en Firebase, entra directo al menu
+    final sesionActiva = FirebaseAuth.instance.currentUser != null;
 
     return MaterialApp(
       title: 'Kotoba',
