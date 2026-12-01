@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 // Modelo simple para cada palabra de animales
 class PalabraAnimal {
@@ -24,73 +24,73 @@ class AnimalsVocabularyScreen extends StatelessWidget {
       japones: 'くも',
       romaji: 'kumo',
       espanol: 'Araña',
-      imagenAsset: 'assets/images/vocab/animales/araña.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/araña.png',
     ),
     PalabraAnimal(
       japones: 'うま',
       romaji: 'uma',
       espanol: 'Caballo',
-      imagenAsset: 'assets/images/vocab/animales/caballo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/caballo.png',
     ),
     PalabraAnimal(
       japones: 'わに',
       romaji: 'wani',
       espanol: 'Cocodrilo',
-      imagenAsset: 'assets/images/vocab/animales/cocodrilo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/cocodrilo.png',
     ),
     PalabraAnimal(
       japones: 'うさぎ',
       romaji: 'usagi',
       espanol: 'Conejo',
-      imagenAsset: 'assets/images/vocab/animales/conejo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/conejo.png',
     ),
     PalabraAnimal(
       japones: 'ねこ',
       romaji: 'neko',
       espanol: 'Gato',
-      imagenAsset: 'assets/images/vocab/animales/gato.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/gato.png',
     ),
     PalabraAnimal(
       japones: 'ハムスタ',
       romaji: 'hamusuta',
       espanol: 'Hamster',
-      imagenAsset: 'assets/images/vocab/animales/hamster.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/hamster.png',
     ),
     PalabraAnimal(
       japones: 'いぬ',
       romaji: 'inu',
       espanol: 'Perro',
-      imagenAsset: 'assets/images/vocab/animales/perro.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/perro.png',
     ),
     PalabraAnimal(
       japones: 'ペンギン',
       romaji: 'pengin',
       espanol: 'Pinguino',
-      imagenAsset: 'assets/images/vocab/animales/pinguino.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/pinguino.png',
     ),
     PalabraAnimal(
       japones: 'にわとり',
       romaji: 'niwatori',
       espanol: 'Pollo',
-      imagenAsset: 'assets/images/vocab/animales/pollo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/pollo.png',
     ),
     PalabraAnimal(
       japones: 'がま',
       romaji: 'gama',
       espanol: 'Sapo',
-      imagenAsset: 'assets/images/vocab/animales/sapo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/sapo.png',
     ),
     PalabraAnimal(
       japones: 'へび',
       romaji: 'hebi',
       espanol: 'Serpiente',
-      imagenAsset: 'assets/images/vocab/animales/serpiente.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/serpiente.png',
     ),
     PalabraAnimal(
       japones: 'うし',
       romaji: 'ushi',
       espanol: 'Vaca',
-      imagenAsset: 'assets/images/vocab/animales/vaca.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/animales/vaca.png',
     ),
   ];
 
@@ -218,7 +218,7 @@ class AnimalsVocabularyScreen extends StatelessWidget {
                         SizedBox(
                           width: 78,
                           height: 64,
-                          child: Image.asset(
+                          child: Image.network(
                             palabra.imagenAsset,
                             fit: BoxFit.contain,
                           ),

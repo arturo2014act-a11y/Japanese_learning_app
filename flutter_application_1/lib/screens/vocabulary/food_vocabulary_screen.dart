@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 // Esta parte es como un modelo de como sera la palabra de la comida con sus caracteristicas
 class PalabraComida {
@@ -24,73 +24,73 @@ class FoodVocabularyScreen extends StatelessWidget {
       japones: 'ごはん',
       romaji: 'gohan',
       espanol: 'Arroz',
-      imagenAsset: 'assets/images/vocab/comida/arroz.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/arroz.png',
     ),
     PalabraComida(
       japones: 'べんと',
       romaji: 'bento',
       espanol: 'Bento',
-      imagenAsset: 'assets/images/vocab/comida/bento.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/bento.png',
     ),
     PalabraComida(
       japones: 'ケーキ',
       romaji: 'keeki',
       espanol: 'Pastel',
-      imagenAsset: 'assets/images/vocab/comida/cake.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/cake.png',
     ),
     PalabraComida(
       japones: 'にく',
       romaji: 'niku',
       espanol: 'Carne',
-      imagenAsset: 'assets/images/vocab/comida/carne.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/carne.png',
     ),
     PalabraComida(
       japones: 'カレー',
       romaji: 'karee',
       espanol: 'Curry',
-      imagenAsset: 'assets/images/vocab/comida/curry.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/curry.png',
     ),
     PalabraComida(
       japones: 'ピザ',
       romaji: 'piza',
       espanol: 'Pizza',
-      imagenAsset: 'assets/images/vocab/comida/pizza.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/pizza.png',
     ),
     PalabraComida(
       japones: 'サンドイッチ',
       romaji: 'sandoicchi',
       espanol: 'Sandwich',
-      imagenAsset: 'assets/images/vocab/comida/sandwich.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/sandwich.png',
     ),
     PalabraComida(
       japones: 'パスタ',
       romaji: 'pasuta',
       espanol: 'Pasta',
-      imagenAsset: 'assets/images/vocab/comida/pasta.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/pasta.png',
     ),
     PalabraComida(
       japones: 'タコス',
       romaji: 'takosu',
       espanol: 'Tacos',
-      imagenAsset: 'assets/images/vocab/comida/tacos.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/tacos.png',
     ),
     PalabraComida(
       japones: 'プリン',
       romaji: 'purin',
       espanol: 'Pudin',
-      imagenAsset: 'assets/images/vocab/comida/sweets_purin_normal.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/sweets_purin_normal.png',
     ),
     PalabraComida(
       japones: 'サラダ',
       romaji: 'sarada',
       espanol: 'Ensalada',
-      imagenAsset: 'assets/images/vocab/comida/ensalada.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/ensalada.png',
     ),
     PalabraComida(
       japones: 'たまごやき',
       romaji: 'tamagoyaki',
       espanol: 'Omellete',
-      imagenAsset: 'assets/images/vocab/comida/omellet.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/comida/omellet.png',
     ),
   ];
 
@@ -218,7 +218,7 @@ class FoodVocabularyScreen extends StatelessWidget {
                         SizedBox(
                           width: 78,
                           height: 64,
-                          child: Image.asset(
+                          child: Image.network(
                             palabra.imagenAsset,
                             fit: BoxFit.contain,
                           ),

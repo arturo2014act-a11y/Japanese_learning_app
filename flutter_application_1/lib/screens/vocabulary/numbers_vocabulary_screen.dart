@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 // Modelo simple para cada palabra de números
 class PalabraNumero {
@@ -24,73 +24,73 @@ class NumbersVocabularyScreen extends StatelessWidget {
       japones: 'いち',
       romaji: 'ichi',
       espanol: 'Uno',
-      imagenAsset: 'assets/images/vocab/numeros/uno.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/uno.png',
     ),
     PalabraNumero(
       japones: 'に',
       romaji: 'ni',
       espanol: 'Dos',
-      imagenAsset: 'assets/images/vocab/numeros/dos.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/dos.png',
     ),
     PalabraNumero(
       japones: 'さん',
       romaji: 'san',
       espanol: 'Tres',
-      imagenAsset: 'assets/images/vocab/numeros/tres.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/tres.png',
     ),
     PalabraNumero(
       japones: 'よん',
       romaji: 'yon',
       espanol: 'Cuatro',
-      imagenAsset: 'assets/images/vocab/numeros/cuatro.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/cuatro.png',
     ),
     PalabraNumero(
       japones: 'ご',
       romaji: 'go',
       espanol: 'Cinco',
-      imagenAsset: 'assets/images/vocab/numeros/cinco.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/cinco.png',
     ),
     PalabraNumero(
       japones: 'ろく',
       romaji: 'roku',
       espanol: 'Seis',
-      imagenAsset: 'assets/images/vocab/numeros/seis.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/seis.png',
     ),
     PalabraNumero(
       japones: 'なな',
       romaji: 'nana',
       espanol: 'Siete',
-      imagenAsset: 'assets/images/vocab/numeros/siete.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/siete.png',
     ),
     PalabraNumero(
       japones: 'はち',
       romaji: 'hachi',
       espanol: 'Ocho',
-      imagenAsset: 'assets/images/vocab/numeros/ocho.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/ocho.png',
     ),
     PalabraNumero(
       japones: 'きゅう',
       romaji: 'kyuu',
       espanol: 'Nueve',
-      imagenAsset: 'assets/images/vocab/numeros/nueve.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/nueve.png',
     ),
     PalabraNumero(
       japones: 'じゅう',
       romaji: 'juu',
       espanol: 'Diez',
-      imagenAsset: 'assets/images/vocab/numeros/dies.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/dies.png',
     ),
     PalabraNumero(
       japones: 'ひゃく',
       romaji: 'hyaku',
       espanol: 'Cien',
-      imagenAsset: 'assets/images/vocab/numeros/cien.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/cien.png',
     ),
     PalabraNumero(
       japones: 'せん',
       romaji: 'sen',
       espanol: 'Mil',
-      imagenAsset: 'assets/images/vocab/numeros/mil.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/numeros/mil.png',
     ),
   ];
 
@@ -218,7 +218,7 @@ class NumbersVocabularyScreen extends StatelessWidget {
                         SizedBox(
                           width: 78,
                           height: 64,
-                          child: Image.asset(
+                          child: Image.network(
                             palabra.imagenAsset,
                             fit: BoxFit.contain,
                           ),

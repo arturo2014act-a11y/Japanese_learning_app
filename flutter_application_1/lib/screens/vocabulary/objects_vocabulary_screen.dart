@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 // Modelo simple para cada palabra de objetos
 class PalabraObjeto {
@@ -24,61 +24,61 @@ class ObjectsVocabularyScreen extends StatelessWidget {
       japones: 'ほん',
       romaji: 'hon',
       espanol: 'Libro',
-      imagenAsset: 'assets/images/vocab/objetos/libro.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/libro.png',
     ),
     PalabraObjeto(
       japones: 'えんぴつ',
       romaji: 'enpitsu',
       espanol: 'Lápiz',
-      imagenAsset: 'assets/images/vocab/objetos/lapiz.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/lapiz.png',
     ),
     PalabraObjeto(
       japones: 'ぺん',
       romaji: 'pen',
       espanol: 'Lapicero',
-      imagenAsset: 'assets/images/vocab/objetos/lapicero.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/lapicero.png',
     ),
     PalabraObjeto(
       japones: 'コンピューター',
       romaji: 'konpyuutaa',
       espanol: 'Computadora',
-      imagenAsset: 'assets/images/vocab/objetos/computadora.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/computadora.png',
     ),
     PalabraObjeto(
       japones: 'スマホ',
       romaji: 'sumaho',
       espanol: 'Smartphone',
-      imagenAsset: 'assets/images/vocab/objetos/celular.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/celular.png',
     ),
     PalabraObjeto(
       japones: 'テレビ',
       romaji: 'terebi',
       espanol: 'Televisión',
-      imagenAsset: 'assets/images/vocab/objetos/tele.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/tele.png',
     ),
     PalabraObjeto(
       japones: 'カップ',
       romaji: 'kappu',
       espanol: 'Taza',
-      imagenAsset: 'assets/images/vocab/objetos/taza.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/taza.png',
     ),
     PalabraObjeto(
       japones: 'かばん',
       romaji: 'kaban',
       espanol: 'Bolsa',
-      imagenAsset: 'assets/images/vocab/objetos/bolsa.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/bolsa.png',
     ),
     PalabraObjeto(
       japones: 'かさ',
       romaji: 'kasa',
       espanol: 'Paraguas',
-      imagenAsset: 'assets/images/vocab/objetos/paraguas.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/paraguas.png',
     ),
     PalabraObjeto(
       japones: 'くるま',
       romaji: 'kuruma',
       espanol: 'Coche',
-      imagenAsset: 'assets/images/vocab/objetos/coche.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/objetos/coche.png',
     ),
   ];
 
@@ -206,7 +206,7 @@ class ObjectsVocabularyScreen extends StatelessWidget {
                         SizedBox(
                           width: 78,
                           height: 64,
-                          child: Image.asset(
+                          child: Image.network(
                             palabra.imagenAsset,
                             fit: BoxFit.contain,
                           ),

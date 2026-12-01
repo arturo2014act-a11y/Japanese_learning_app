@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 // Modelo simple para cada palabra de familia
 class PalabraFamilia {
@@ -24,61 +24,61 @@ class FamilyVocabularyScreen extends StatelessWidget {
       japones: 'おかあさん',
       romaji: 'okaasan',
       espanol: 'Mamá',
-      imagenAsset: 'assets/images/vocab/familia/mama.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/mama.png',
     ),
     PalabraFamilia(
       japones: 'おとうさん',
       romaji: 'otousan',
       espanol: 'Papá',
-      imagenAsset: 'assets/images/vocab/familia/papa.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/papa.png',
     ),
     PalabraFamilia(
       japones: 'おにいさん',
       romaji: 'oniisan',
       espanol: 'Hermano mayor',
-      imagenAsset: 'assets/images/vocab/familia/hermano_mayor.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/hermano_mayor.png',
     ),
     PalabraFamilia(
       japones: 'おねえさん',
       romaji: 'oneesan',
       espanol: 'Hermana mayor',
-      imagenAsset: 'assets/images/vocab/familia/hermana_mayor.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/hermana_mayor.png',
     ),
     PalabraFamilia(
       japones: 'おとうと',
       romaji: 'otouto',
       espanol: 'Hermano menor',
-      imagenAsset: 'assets/images/vocab/familia/hermanito.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/hermanito.png',
     ),
     PalabraFamilia(
       japones: 'いもうと',
       romaji: 'imouto',
       espanol: 'Hermana menor',
-      imagenAsset: 'assets/images/vocab/familia/hermanita.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/hermanita.png',
     ),
     PalabraFamilia(
       japones: 'おじいさん',
       romaji: 'ojiisan',
       espanol: 'Abuelo',
-      imagenAsset: 'assets/images/vocab/familia/abuelo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/abuelo.png',
     ),
     PalabraFamilia(
       japones: 'おばあさん',
       romaji: 'obaasan',
       espanol: 'Abuela',
-      imagenAsset: 'assets/images/vocab/familia/abuela.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/abuela.png',
     ),
     PalabraFamilia(
       japones: 'おじ',
       romaji: 'oji',
       espanol: 'Tio',
-      imagenAsset: 'assets/images/vocab/familia/tio.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/tio.png',
     ),
     PalabraFamilia(
       japones: 'おば',
       romaji: 'oba',
       espanol: 'Tia',
-      imagenAsset: 'assets/images/vocab/familia/tia.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/familia/tia.png',
     ),
   ];
 
@@ -206,7 +206,7 @@ class FamilyVocabularyScreen extends StatelessWidget {
                         SizedBox(
                           width: 78,
                           height: 64,
-                          child: Image.asset(
+                          child: Image.network(
                             palabra.imagenAsset,
                             fit: BoxFit.contain,
                           ),

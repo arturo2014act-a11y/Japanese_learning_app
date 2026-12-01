@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 // Modelo simple para cada palabra de animales
 class PalabraColor {
@@ -24,61 +24,61 @@ class ColorsVocabularyScreen extends StatelessWidget {
       japones: 'あお',
       romaji: 'ao',
       espanol: 'Azul',
-      imagenAsset: 'assets/images/vocab/colores/azul.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/azul.png',
     ),
     PalabraColor(
       japones: 'むるさき',
       romaji: 'murusaki',
       espanol: 'Morado',
-      imagenAsset: 'assets/images/vocab/colores/morado.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/morado.png',
     ),
     PalabraColor(
       japones: 'ピンク',
       romaji: 'pinku',
       espanol: 'Rosa',
-      imagenAsset: 'assets/images/vocab/colores/rosa.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/rosa.png',
     ),
     PalabraColor(
       japones: 'あか',
       romaji: 'aka',
       espanol: 'Rojo',
-      imagenAsset: 'assets/images/vocab/colores/rojo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/rojo.png',
     ),
     PalabraColor(
       japones: 'オレンジ',
       romaji: 'orenji',
       espanol: 'Naranja',
-      imagenAsset: 'assets/images/vocab/colores/naranja.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/naranja.png',
     ),
     PalabraColor(
       japones: 'きいろ',
       romaji: 'kiiro',
       espanol: 'Amarillo',
-      imagenAsset: 'assets/images/vocab/colores/amarillo.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/amarillo.png',
     ),
     PalabraColor(
       japones: 'みどり',
       romaji: 'midori',
       espanol: 'Verde',
-      imagenAsset: 'assets/images/vocab/colores/verde.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/verde.png',
     ),
     PalabraColor(
       japones: 'ちゃいろ',
       romaji: 'chairo',
       espanol: 'Café',
-      imagenAsset: 'assets/images/vocab/colores/cafe.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/cafe.png',
     ),
     PalabraColor(
       japones: 'しろ',
       romaji: 'shiro',
       espanol: 'Blanco',
-      imagenAsset: 'assets/images/vocab/colores/blanco.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/blanco.png',
     ),
     PalabraColor(
       japones: 'くろ',
       romaji: 'kuro',
       espanol: 'Negro',
-      imagenAsset: 'assets/images/vocab/colores/negro.png',
+      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/imagenes%20app%20japones/colores/negro.png',
     ),
   ];
 
@@ -205,7 +205,7 @@ class ColorsVocabularyScreen extends StatelessWidget {
                         SizedBox(
                           width: 78,
                           height: 64,
-                          child: Image.asset(
+                          child: Image.network(
                             palabra.imagenAsset,
                             fit: BoxFit.contain,
                           ),
