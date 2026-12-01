@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'login_form_screen.dart';
+import 'register_form_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -111,7 +112,14 @@ class LoginScreen extends StatelessWidget {
                       width: 1.5,
                     ),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const RegisterFormScreen(),
+                      ),
+                    );
+                  },
                   child: const Text(
                     'Crea una cuenta',
                     style: TextStyle(

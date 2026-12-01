@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../menu/menu_screen.dart';
 
 class LoginFormScreen extends StatefulWidget {
@@ -9,8 +10,76 @@ class LoginFormScreen extends StatefulWidget {
 }
 
 class _LoginFormScreenState extends State<LoginFormScreen> {
+  final _correoController = TextEditingController();
+  final _passwordController = TextEditingController();
   bool _verContrasena = false;
   bool _recordarCuenta = false;
+  bool _cargando = false;
+
+  @override
+  void dispose() {
+    _correoController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _iniciarSesion() async {
+    final correo = _correoController.text.trim();
+    final password = _passwordController.text;
+
+    if (correo.isEmpty || password.isEmpty) {
+      _mostrarMensaje('Ingresa tu correo y contraseña');
+      return;
+    }
+
+    setState(() => _cargando = true);
+
+    try {
+      await Supabase.instance.client.auth.signInWithPassword(
+        email: correo,
+        password: password,
+      );
+
+      if (!mounted) return;
+
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const MenuScreen()),
+        (route) => false,
+      );
+    } on AuthException catch (e) {
+      if (mounted) _mostrarMensaje(e.message);
+    } catch (e) {
+      if (mounted) _mostrarMensaje('Error al iniciar sesión');
+    } finally {
+      if (mounted) setState(() => _cargando = false);
+    }
+  }
+
+  Future<void> _recuperarContrasena() async {
+    final correo = _correoController.text.trim();
+    if (correo.isEmpty) {
+      _mostrarMensaje('Escribe tu correo arriba para enviarte el enlace');
+      return;
+    }
+
+    try {
+      await Supabase.instance.client.auth.resetPasswordForEmail(correo);
+      if (mounted) {
+        _mostrarMensaje('Se envió un enlace de recuperación a $correo');
+      }
+    } on AuthException catch (e) {
+      if (mounted) _mostrarMensaje(e.message);
+    } catch (e) {
+      if (mounted) _mostrarMensaje('No se pudo enviar el correo de recuperación');
+    }
+  }
+
+  void _mostrarMensaje(String texto) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(texto)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +88,9 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFFDF6EC),
-      body:  SingleChildScrollView(
+      body: SingleChildScrollView(
         child: Column(
-            children: [
+          children: [
             SizedBox(height: screenHeight * 0.12),
 
             const Text(
@@ -44,7 +113,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
               ),
             ),
 
-            const SizedBox(height: 40), 
+            const SizedBox(height: 40),
 
             // el semicirculo rojo tipo bandera de Japón
             Container(
@@ -59,9 +128,9 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
               ),
             ),
 
-            //PARTE INFERIOR
-            //Fondo naranja con botones
-          Container(
+            // PARTE INFERIOR
+            // Fondo naranja con botones
+            Container(
               width: screenWidth,
               padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 50),
               decoration: const BoxDecoration(
@@ -74,18 +143,18 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const SizedBox(height: 100),
+                  const SizedBox(height: 60),
 
-                  // Campo del correo por ahora solo visual luego hacemos que jale
+                  // Campo del correo
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(15),
-
                     ),
-                    child: const TextField(
+                    child: TextField(
+                      controller: _correoController,
                       keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         hintText: 'Correo electrónico',
                         hintStyle: TextStyle(color: Colors.grey),
                         prefixIcon: Icon(Icons.email_outlined, color: Colors.grey),
@@ -104,6 +173,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: TextField(
+                      controller: _passwordController,
                       obscureText: !_verContrasena,
                       decoration: InputDecoration(
                         hintText: 'Contraseña',
@@ -128,30 +198,48 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
 
                   const SizedBox(height: 10),
 
-                  // Recordar cuenta
+                  // Recordar cuenta y recuperar contraseña
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Checkbox(
-                        value: _recordarCuenta,
-                        onChanged: (valor) {
-                          setState(() {
-                            _recordarCuenta = valor ?? false;
-                          });
-                        },
-                        activeColor: const Color(0xFFE53935),
-                        side: const BorderSide(color: Colors.white),
+                      Row(
+                        children: [
+                          Checkbox(
+                            value: _recordarCuenta,
+                            onChanged: (valor) {
+                              setState(() {
+                                _recordarCuenta = valor ?? false;
+                              });
+                            },
+                            activeColor: const Color(0xFFE53935),
+                            side: const BorderSide(color: Colors.white),
+                          ),
+                          const Text(
+                            'Recordar cuenta',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
                       ),
-                      const Text(
-                        'Recordar cuenta',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
+                      TextButton(
+                        onPressed: _recuperarContrasena,
+                        child: const Text(
+                          '¿Olvidaste tu contraseña?',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
+                            decorationColor: Colors.white,
+                          ),
                         ),
                       ),
                     ],
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 14),
 
                   // Botón Iniciar sesión
                   MaterialButton(
@@ -163,30 +251,24 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
-                    onPressed: () {
-                      //Pa enviarnos al menu screen, luego implementamos la validacion de usuario y contraseña
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const MenuScreen(),
-                        ),
-                      );
-                    },
-                    child: const Text(
-                      'Iniciar sesión',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: 'Nunito',
-                      ),
-                    ),
+                    onPressed: _cargando ? null : _iniciarSesion,
+                    child: _cargando
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : const Text(
+                            'Iniciar sesión',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: 'Nunito',
+                            ),
+                          ),
                   ),
                 ],
               ),
             ),
-        ],
+          ],
+        ),
       ),
-      )
     );
   }
 }
