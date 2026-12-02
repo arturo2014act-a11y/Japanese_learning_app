@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'services/tts_service.dart';
 import 'screens/login/login_screen.dart';
 import 'screens/menu/menu_screen.dart';
 
@@ -16,6 +17,9 @@ Future<void> main() async {
     url: 'https://hypvnahyovpmnkxzbhms.supabase.co',
     publishableKey: 'sb_publishable_EvOEjJYuxzaXua-eFBJM5A_yKVyIN8f',
   );
+
+  // Pre-inicializar el motor de voz en segundo plano
+  TtsService.instance.init();
 
   runApp(const MyApp());
 }

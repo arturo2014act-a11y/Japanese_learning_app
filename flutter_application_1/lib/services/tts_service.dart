@@ -8,18 +8,22 @@ class TtsService {
   final FlutterTts _tts = FlutterTts();
   bool _inicializado = false;
 
-  Future<void> _init() async {
+  // Pre-inicializa el motor de voz para que responda al instante al primer toque
+  Future<void> init() async {
     if (_inicializado) return;
-    await _tts.setLanguage('ja-JP');
-    await _tts.setSpeechRate(0.45); // Velocidad clara para aprender
-    await _tts.setPitch(1.0);
     _inicializado = true;
+    await _tts.setLanguage('ja-JP');
+    await _tts.setSpeechRate(0.5);
+    await _tts.setPitch(1.0);
+    await _tts.awaitSpeakCompletion(false);
   }
 
-  // Pronuncia el texto en japones
+  // Pronuncia el texto en japones sin bloquear la interfaz
   Future<void> hablar(String texto) async {
-    await _init();
-    await _tts.stop();
-    await _tts.speak(texto);
+    if (!_inicializado) {
+      await init();
+    }
+    _tts.stop();
+    _tts.speak(texto);
   }
 }
