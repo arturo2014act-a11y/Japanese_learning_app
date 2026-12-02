@@ -1,86 +1,10 @@
 ﻿import 'package:flutter/material.dart';
-
-// Modelo simple para cada palabra de familia
-class PalabraFamilia {
-  final String japones;
-  final String romaji;
-  final String espanol;
-  final String imagenAsset;
-
-  const PalabraFamilia({
-    required this.japones,
-    required this.romaji,
-    required this.espanol,
-    required this.imagenAsset,
-  });
-}
+import '../../data/vocab_data.dart';
+import 'practice/vocab_practice_screen.dart';
+import 'widgets/vocab_word_card.dart';
 
 class FamilyVocabularyScreen extends StatelessWidget {
   const FamilyVocabularyScreen({super.key});
-
-  // Lista de palabras de la lección de Familia
-  final List<PalabraFamilia> palabras = const [
-    PalabraFamilia(
-      japones: 'おかあさん',
-      romaji: 'okaasan',
-      espanol: 'Mamá',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/mama.png',
-    ),
-    PalabraFamilia(
-      japones: 'おとうさん',
-      romaji: 'otousan',
-      espanol: 'Papá',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/papa.png',
-    ),
-    PalabraFamilia(
-      japones: 'おにいさん',
-      romaji: 'oniisan',
-      espanol: 'Hermano mayor',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/hermano_mayor.png',
-    ),
-    PalabraFamilia(
-      japones: 'おねえさん',
-      romaji: 'oneesan',
-      espanol: 'Hermana mayor',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/hermana_mayor.png',
-    ),
-    PalabraFamilia(
-      japones: 'おとうと',
-      romaji: 'otouto',
-      espanol: 'Hermano menor',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/hermanito.png',
-    ),
-    PalabraFamilia(
-      japones: 'いもうと',
-      romaji: 'imouto',
-      espanol: 'Hermana menor',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/hermanita.png',
-    ),
-    PalabraFamilia(
-      japones: 'おじいさん',
-      romaji: 'ojiisan',
-      espanol: 'Abuelo',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/abuelo.png',
-    ),
-    PalabraFamilia(
-      japones: 'おばあさん',
-      romaji: 'obaasan',
-      espanol: 'Abuela',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/abuela.png',
-    ),
-    PalabraFamilia(
-      japones: 'おじ',
-      romaji: 'oji',
-      espanol: 'Tio',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/tio.png',
-    ),
-    PalabraFamilia(
-      japones: 'おば',
-      romaji: 'oba',
-      espanol: 'Tia',
-      imagenAsset: 'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/familia/tia.png',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +41,15 @@ class FamilyVocabularyScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 onPressed: () {
-                  // Sin función por el momento
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const VocabPracticeScreen(
+                        lessonTitle: 'Familia',
+                        words: familiaVocabulario,
+                      ),
+                    ),
+                  );
                 },
                 child: const Text(
                   'Practicar',
@@ -137,84 +69,10 @@ class FamilyVocabularyScreen extends StatelessWidget {
               child: ListView.separated(
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                itemCount: palabras.length,
+                itemCount: familiaVocabulario.length,
                 separatorBuilder: (context, index) => const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  final palabra = palabras[index];
-
-                  return Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: const Color(0xFFF6C99B),
-                        width: 1.8,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFFE0C4A4).withValues(alpha: 0.35),
-                          blurRadius: 6,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        // Textos: japonés, romaji y español
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                palabra.japones,
-                                style: const TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF273B68),
-                                  fontFamily: 'RoundedMplus',
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                palabra.romaji,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF5D6B82),
-                                  fontFamily: 'Nunito',
-                                ),
-                              ),
-                              Text(
-                                palabra.espanol,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF5D6B82),
-                                  fontFamily: 'Nunito',
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        // Imagen de familia
-                        SizedBox(
-                          width: 78,
-                          height: 64,
-                          child: Image.network(
-                            palabra.imagenAsset,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
+                itemBuilder: (context, index) =>
+                    VocabWordCard(word: familiaVocabulario[index]),
               ),
             ),
           ],
