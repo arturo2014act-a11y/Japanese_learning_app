@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/phrase_data.dart';
-import '../../widgets/phrases/phrase_card.dart';
-import 'phrase_practice_screen.dart';
+import 'widgets/phrase_card.dart';
+import 'practice/phrase_practice_screen.dart';
 
 class TimePhrasesScreen extends StatelessWidget {
   const TimePhrasesScreen({super.key});

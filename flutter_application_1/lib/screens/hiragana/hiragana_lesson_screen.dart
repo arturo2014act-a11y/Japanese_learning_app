@@ -37,7 +37,7 @@ class HiraganaLessonScreen extends StatelessWidget {
     // Fila Ta
     CaracterHiragana('た', 'ta'),
     CaracterHiragana('ち', 'chi'),
-    CaracterHiragana('つ', 'tu'),
+    CaracterHiragana('つ', 'tsu'),
     CaracterHiragana('て', 'te'),
     CaracterHiragana('と', 'to'),
     // Fila Na
@@ -63,7 +63,7 @@ class HiraganaLessonScreen extends StatelessWidget {
     null,
     CaracterHiragana('ゆ', 'yu'),
     null,
-    CaracterHiragana('よ', 'yu'),
+    CaracterHiragana('よ', 'yo'),
     // Fila Ra
     CaracterHiragana('ら', 'ra'),
     CaracterHiragana('り', 'ri'),

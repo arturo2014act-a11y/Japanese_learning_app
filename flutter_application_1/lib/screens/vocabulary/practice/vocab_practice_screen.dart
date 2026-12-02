@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../data/vocab_models.dart';
+import '../../../services/tts_service.dart';
 import 'vocab_practice_logic.dart';
 import 'vocab_question.dart';
 import 'vocab_results_screen.dart';
@@ -32,21 +33,30 @@ class _VocabPracticeScreenState extends State<VocabPracticeScreen> {
   @override
   void dispose() {
     _wrongFeedbackTimer?.cancel();
+    TtsService.instance.detener();
     super.dispose();
   }
 
   void _onMultipleChoiceTap(int index) {
     if (_logic.isExerciseCompleted) return;
+    final targetJapones = _logic.currentQuestion.multipleChoice?.targetWord.japones;
     setState(() {
       _logic.selectMultipleChoiceOption(index);
     });
+    if (targetJapones != null) {
+      TtsService.instance.hablar(targetJapones);
+    }
   }
 
   void _onLeftWordTap(int index) {
     if (_logic.isExerciseCompleted) return;
     _wrongFeedbackTimer?.cancel();
+    final leftWord = _logic.currentQuestion.matchPairs?.leftWords[index];
     final hasError = _logic.selectLeftWord(index);
     setState(() {});
+    if (leftWord != null) {
+      TtsService.instance.hablar(leftWord.japones);
+    }
     if (hasError) _scheduleClearWrongMatch();
   }
 
@@ -236,22 +246,39 @@ class _VocabPracticeScreenState extends State<VocabPracticeScreen> {
 
         // Mensaje de retroalimentación tras responder
         SizedBox(
-          height: 28,
+          height: 32,
           child: answered
-              ? Text(
-                  isCorrect
-                      ? '¡Correcto! ${data.targetWord.japones} (${data.targetWord.romaji}) — ${data.targetWord.espanol}'
-                      : 'Respuesta correcta: ${data.targetWord.japones} (${data.targetWord.romaji}) — ${data.targetWord.espanol}',
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: isCorrect
-                        ? const Color(0xFF2E7D32)
-                        : const Color(0xFFC62828),
-                    fontFamily: 'Nunito',
-                  ),
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        isCorrect
+                            ? '¡Correcto! ${data.targetWord.japones} (${data.targetWord.romaji}) — ${data.targetWord.espanol}'
+                            : 'Respuesta correcta: ${data.targetWord.japones} (${data.targetWord.romaji}) — ${data.targetWord.espanol}',
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: isCorrect
+                              ? const Color(0xFF2E7D32)
+                              : const Color(0xFFC62828),
+                          fontFamily: 'Nunito',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    GestureDetector(
+                      onTap: () =>
+                          TtsService.instance.hablar(data.targetWord.japones),
+                      child: const Icon(
+                        Icons.volume_up_rounded,
+                        size: 20,
+                        color: Color(0xFF273B68),
+                      ),
+                    ),
+                  ],
                 )
               : const SizedBox.shrink(),
         ),

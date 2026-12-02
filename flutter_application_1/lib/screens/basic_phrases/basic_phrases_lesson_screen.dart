@@ -229,43 +229,6 @@ class BasicPhrasesLessonScreen extends StatelessWidget {
           ],
         ),
       ),
-
-      // Barra inferior de navegacion
-      bottomNavigationBar: Container(
-        height: 64,
-        decoration: const BoxDecoration(
-          color: Color(0xFFF3ECE0),
-          border: Border(
-            top: BorderSide(
-              color: Color(0xFFE5DDD0),
-              width: 1,
-            ),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            IconButton(
-              icon: const Icon(Icons.home, size: 30, color: Color(0xFF273B68)),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.menu_book, size: 28, color: Color(0xFF273B68)),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: const Icon(Icons.bar_chart, size: 30, color: Color(0xFF273B68)),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: const Icon(Icons.person, size: 28, color: Color(0xFF273B68)),
-              onPressed: () {},
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

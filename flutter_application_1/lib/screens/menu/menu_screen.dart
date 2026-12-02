@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import '../login/login_screen.dart';
 import '../hiragana/hiragana_lesson_screen.dart';
 import '../katakana/katakana_lesson_screen.dart';
 import '../basic_phrases/basic_phrases_lesson_screen.dart';
 import '../vocabulary/vocabulary_lesson_screen.dart';
+import '../profile/profile_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -386,23 +385,20 @@ class MenuScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // Boton para cerrar sesion
+              // Boton para ir a Mi perfil
               SizedBox(
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton.icon(
-                  onPressed: () async {
-                    await FirebaseAuth.instance.signOut();
-                    if (!context.mounted) return;
-                    Navigator.pushAndRemoveUntil(
+                  onPressed: () {
+                    Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const LoginScreen()),
-                      (route) => false,
+                      MaterialPageRoute(builder: (_) => const ProfileScreen()),
                     );
                   },
-                  icon: const Icon(Icons.logout),
+                  icon: const Icon(Icons.person),
                   label: const Text(
-                    'Cerrar sesión',
+                    'Mi perfil',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
@@ -410,7 +406,7 @@ class MenuScreen extends StatelessWidget {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE53935),
+                    backgroundColor: const Color(0xFF273B68),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(

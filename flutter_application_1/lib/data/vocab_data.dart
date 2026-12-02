@@ -95,7 +95,7 @@ const List<VocabWord> animalesVocabulario = [
     romaji: 'kumo',
     espanol: 'Araña',
     imagenAsset:
-        'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/animales/araña.png',
+        'https://hypvnahyovpmnkxzbhms.supabase.co/storage/v1/object/public/Vocab-assets/animales/arana.png',
   ),
   VocabWord(
     japones: 'うま',

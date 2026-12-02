@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../data/phrase_models.dart';
-import '../../services/tts_service.dart';
+import '../../../data/phrase_models.dart';
+import '../../../services/tts_service.dart';
 
 // Tarjeta reutilizable para mostrar una frase en las pantallas de lección
 class PhraseCard extends StatelessWidget {

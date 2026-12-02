@@ -30,7 +30,7 @@ class LoginScreen extends StatelessWidget {
           const SizedBox(height: 6),
           // Subtítulo
           const Text(
-            'Tu camino hacia el japones',
+            'Tu camino hacia el japonés',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,

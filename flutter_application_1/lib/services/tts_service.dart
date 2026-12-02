@@ -26,4 +26,9 @@ class TtsService {
     _tts.stop();
     _tts.speak(texto);
   }
+
+  // Detiene cualquier audio que esté sonando
+  Future<void> detener() async {
+    await _tts.stop();
+  }
 }

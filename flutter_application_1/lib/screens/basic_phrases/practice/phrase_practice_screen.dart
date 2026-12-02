@@ -1,8 +1,9 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import '../../data/phrase_data.dart';
-import '../../data/phrase_models.dart';
-import '../../widgets/phrases/phrase_answer_option.dart';
+import '../../../data/phrase_data.dart';
+import '../../../data/phrase_models.dart';
+import '../../../services/tts_service.dart';
+import '../widgets/phrase_answer_option.dart';
 import 'phrase_results_screen.dart';
 
 // Tipos de ejercicio:
@@ -61,6 +62,22 @@ class _PhrasePracticeScreenState extends State<PhrasePracticeScreen> {
   void initState() {
     super.initState();
     _questions = _buildSessionQuestions();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _speakQuestionIfJapanese();
+    });
+  }
+
+  @override
+  void dispose() {
+    TtsService.instance.detener();
+    super.dispose();
+  }
+
+  void _speakQuestionIfJapanese() {
+    final q = _questions[_currentIndex];
+    if (q.type != _PhraseExerciseType.esToJp) {
+      TtsService.instance.hablar(q.mainText);
+    }
   }
 
   List<_GeneratedQuestion> _buildSessionQuestions() {
@@ -144,17 +161,23 @@ class _PhrasePracticeScreenState extends State<PhrasePracticeScreen> {
 
   void _selectOption(int index) {
     if (_answered) return;
+    final q = _questions[_currentIndex];
     setState(() {
       _selectedIndex = index;
       _answered = true;
-      if (index == _questions[_currentIndex].correctIndex) {
+      if (index == q.correctIndex) {
         _correctCount++;
       }
     });
+    // En ejercicios donde la respuesta es en japonés, pronuncia la frase correcta
+    if (q.type != _PhraseExerciseType.jpToEs) {
+      TtsService.instance.hablar(q.optionPrimary[q.correctIndex]);
+    }
   }
 
   void _nextQuestion() {
     if (_currentIndex + 1 >= _questions.length) {
+      TtsService.instance.detener();
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -173,6 +196,7 @@ class _PhrasePracticeScreenState extends State<PhrasePracticeScreen> {
       _selectedIndex = null;
       _answered = false;
     });
+    _speakQuestionIfJapanese();
   }
 
   @override
@@ -234,52 +258,78 @@ class _PhrasePracticeScreenState extends State<PhrasePracticeScreen> {
               const SizedBox(height: 16),
 
               // Tarjeta de la frase o situación
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF6C99B), width: 2.2),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      q.mainText,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF273B68),
-                        fontFamily: 'RoundedMplus1c',
-                      ),
-                    ),
-                    if (q.subText != null) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        q.subText!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          color: Color(0xFF5D6B82),
-                          fontFamily: 'Nunito',
+              GestureDetector(
+                onTap: q.type != _PhraseExerciseType.esToJp
+                    ? () => TtsService.instance.hablar(q.mainText)
+                    : null,
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFF6C99B), width: 2.2),
+                  ),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      if (q.type != _PhraseExerciseType.esToJp)
+                        const Positioned(
+                          top: 0,
+                          right: 0,
+                          child: Icon(
+                            Icons.volume_up_rounded,
+                            size: 22,
+                            color: Color(0xFF273B68),
+                          ),
+                        ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal:
+                              q.type != _PhraseExerciseType.esToJp ? 26 : 0,
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              q.mainText,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 26,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF273B68),
+                                fontFamily: 'RoundedMplus1c',
+                              ),
+                            ),
+                            if (q.subText != null) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                q.subText!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  color: Color(0xFF5D6B82),
+                                  fontFamily: 'Nunito',
+                                ),
+                              ),
+                            ],
+                            if (q.extraTranslation != null) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                q.extraTranslation!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF273B68),
+                                  fontFamily: 'Nunito',
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                       ),
                     ],
-                    if (q.extraTranslation != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        q.extraTranslation!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF273B68),
-                          fontFamily: 'Nunito',
-                        ),
-                      ),
-                    ],
-                  ],
+                  ),
                 ),
               ),
 
@@ -316,13 +366,33 @@ class _PhrasePracticeScreenState extends State<PhrasePracticeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Respuesta correcta: ${q.feedbackCorrect}',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFFC62828),
-                          fontFamily: 'Nunito',
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Respuesta correcta: ${q.feedbackCorrect}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFFC62828),
+                                fontFamily: 'Nunito',
+                              ),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              final japaneseText =
+                                  q.type == _PhraseExerciseType.jpToEs
+                                      ? q.mainText
+                                      : q.optionPrimary[q.correctIndex];
+                              TtsService.instance.hablar(japaneseText);
+                            },
+                            child: const Icon(
+                              Icons.volume_up_rounded,
+                              size: 20,
+                              color: Color(0xFFC62828),
+                            ),
+                          ),
+                        ],
                       ),
                       if (q.feedbackExplanation != null) ...[
                         const SizedBox(height: 4),
